@@ -279,7 +279,7 @@ let D=[];
 [["realme GT 7 Pro",120],["realme GT 7",120],["realme 14 Pro+",80],["realme 14 Pro",45]].forEach(([m,w])=>D.push(mk("realme",m,w,"USB‑C","SUPERVOOC / charge propriétaire + PD selon modèle","Selon modèle",{wall:w,car:100,cableW:100,proprietary:w>45,note:"La charge très rapide realme peut nécessiter le chargeur et le câble propriétaires."})));
 [["HUAWEI Pura 70 Ultra",100],["HUAWEI Pura 70 Pro",100],["HUAWEI Pura 70",66],["HUAWEI Mate X6",66]].forEach(([m,w])=>D.push(mk("Huawei",m,w,"USB‑C","HUAWEI SuperCharge + USB‑PD selon modèle","Sans fil selon modèle",{wall:w,car:100,cableW:100,proprietary:true,note:"La vitesse SuperCharge maximale peut nécessiter un chargeur/câble Huawei compatible."})));
 
-if(Object.values(PRODUCTS).some(Boolean)){document.getElementById("affiliateDisclosure").style.display="inline";}
+const affiliateDisclosure=document.getElementById("affiliateDisclosure");if(affiliateDisclosure&&Object.values(PRODUCTS).some(Boolean)){affiliateDisclosure.style.display="inline";}
 D.sort((a,b)=>a.brand.localeCompare(b.brand)||a.model.localeCompare(b.model));
 const brands=["Tous",...new Set(D.map(x=>x.brand))];
 const q=document.getElementById("q"),list=document.getElementById("resultsList"),out=document.getElementById("output"),filters=document.getElementById("filters");
